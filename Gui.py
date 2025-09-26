@@ -1,5 +1,13 @@
 from docx import Document
 from tkinter import Tk, filedialog
+import language_tool_python
+
+tool = language_tool_python.LanguageTool('ro')  # limba română
+text = "Acesta este un test. Avem greseli de scris"
+matches = tool.check(text)
+
+for match in matches:
+    print(match.ruleId, match.message, match.replacements)
 
 # Lista cu capitole obligatorii
 capitole_obligatorii = ["Introducere", "SSM", "Împământare", "Canalizație", "Concluzii"]
